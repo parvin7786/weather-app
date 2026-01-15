@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+    background: #eaf1fb;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.5s ease;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+.clock { font-size: 1.1rem; color: #4a90e2; font-weight: bold; margin-bottom: 5px;
+color: black;}
+
+/* Enhanced Search Box with Blur */
+.search-box {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px;
+    background: transparent;
+    font-size: 16px;
+    color: #2c3e50;
+}
+
+.loc-btn {
+    background: transparent;
+    border: none;
+    color: #0657b3;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 10px;
+    transition: transform 0.2s;
+}
+
+.loc-btn:hover { transform: scale(1.2); color: #2c3e50; }
+
+.search-btn {
+    background: #4a90e2;
+    color: rgba(106, 117, 125, 0.806);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.search-btn:hover { background: #357abd; transform: translateY(-2px); }
+
+/* Card Slide-in Animation */
+.weather-card {
+    background: rgba(157, 40, 40, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 25px;
+    min-width: 180px;
+    flex-shrink: 0;
+    animation: slideIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.main-display {
+    max-width: 400px;
+    margin: 0 auto 40px auto;
+    background: rgba(255, 255, 255, 0.35) !important;
+}
+
+.weather-cards {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px 5px;
+}
+
+.weather-cards::-webkit-scrollbar { display: none; }
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.section-title { text-align: left; color: #2c3e50; margin: 10px 0; font-size: 1.4rem; }
+
+/* Grid Details */
+.details-grid {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.detail-item .label { font-size: 0.85rem; color: #555; display: block; margin-bottom: 5px; }
+.detail-item p { font-weight: bold; color: #2c3e50; }
+
+/* Themes */
+.theme-sunny { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+.theme-rainy { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); }
+.theme-cloudy { background: linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%); }
+.theme-cold { background: linear-gradient(135deg, #e6e9f0 0%, #eef1f5 100%); }
+
+/* Carousel Buttons */
+.carousel-wrapper { position: relative; display: flex; align-items: center; }
+.nav-btn {
+    background: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 5;
+}

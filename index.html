@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div id="liveClock" class="clock">--:--:--</div>
+        <h1 id="greeting">Hello!</h1>
+        <p class="subtitle">Check real-time weather updates 🌍</p>
+    </header>
+
+    <div class="search-box">
+        <button class="loc-btn" onclick="getLocation()" title="Use My Location">
+            <i class="fas fa-location-crosshairs"></i>
+        </button>
+        <input type="text" id="cityInput" placeholder="Enter city name..." onkeydown="if(event.key === 'Enter') getWeather()">
+        <button class="search-btn" onclick="getWeather()">Search</button>
+    </div>
+
+    <div id="weatherResult" class="weather-card main-display" style="display: none;">
+        <div class="icon" id="mainIcon">☀️</div>
+        <h3 id="cityName">City Name</h3>
+        <h2 id="mainTemp">--°C</h2>
+        <p id="mainDesc">Description</p>
+
+        <div class="details-grid">
+            <div class="detail-item">
+                <span class="label"><i class="fas fa-wind"></i> Wind</span>
+                <p id="windSpeed">-- km/h</p>
+            </div>
+            <div class="detail-item">
+                <span class="label"><i class="fas fa-droplet"></i> Humidity</span>
+                <p id="humidity">--%</p>
+            </div>
+            <div class="detail-item">
+                <span class="label"><i class="fas fa-temperature-half"></i> Feels Like</span>
+                <p id="feelsLike">--°C</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Popular Cities</h2>
+    <div class="carousel-wrapper">
+        <button class="nav-btn left" onclick="scrollLeftBtn()">❮</button>
+        <div class="weather-cards" id="otherCities"></div>
+        <button class="nav-btn right" onclick="scrollRightBtn()">❯</button>
+    </div>
+
+    <div class="history-header">
+        <h2 class="section-title">Recent Searches</h2>
+        <button class="clear-btn" onclick="clearHistory()">Clear All</button>
+    </div>
+    <div class="weather-cards" id="searchHistory"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
